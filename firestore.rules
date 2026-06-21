@@ -1,0 +1,22 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    
+    // Security rules for leads
+    match /leads/{leadId} {
+      // Anyone can submit contact details and briefs
+      allow create: if request.resource.data.nombre != null 
+                    && request.resource.data.email != null 
+                    && request.resource.data.servicio != null;
+                    
+      // Only authenticated team members can read/manage leads mapping
+      allow read, update, delete: if request.auth != null;
+    }
+    
+    // Connection verification path
+    match /test/connection {
+      allow read, write: if true;
+    }
+  }
+}

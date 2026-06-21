@@ -1,0 +1,33 @@
+{
+  "entities": {
+    "Lead": {
+      "title": "Lead",
+      "description": "Información para leads de contactos y respuestas de briefs interactivos.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "nombre": { "type": "string" },
+        "apellido": { "type": "string" },
+        "email": { "type": "string" },
+        "telefono": { "type": "string" },
+        "servicio": { "type": "string" },
+        "mensaje": { "type": "string" },
+        "date": { "type": "string", "format": "date-time" },
+        "status": { "type": "string", "enum": ["Nuevo", "Contactado", "En Espera", "Cerrado"] },
+        "notes": { "type": "string" },
+        "type": { "type": "string", "enum": ["contacto", "web_brief", "auto_brief"] },
+        "presupuesto": { "type": "string" },
+        "plazo": { "type": "string" },
+        "referencias": { "type": "string" },
+        "procesosAutomate": { "type": "string" }
+      },
+      "required": ["nombre", "email", "servicio", "mensaje", "status", "type"]
+    }
+  },
+  "firestore": {
+    "/leads/{leadId}": {
+      "schema": "Lead",
+      "description": "Colección que almacena todos los clientes potenciales, contactos y briefs."
+    }
+  }
+}
